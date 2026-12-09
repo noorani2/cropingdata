@@ -1,0 +1,754 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropLens VAE — Early Crop Stress Detection &amp; Anomaly Mapping</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="26f08675edbffcae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#1F6C3A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A4F1B2',
+        'light-on-secondary-container': '#24703E',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#8BD79B',
+        'dark-on-secondary': '#003918',
+        'dark-secondary-container': '#005829',
+        'dark-on-secondary-container': '#81CC90',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .heatmap-legend-bar {
+      background: linear-gradient(90deg, #1F6C3A 0%, #D97706 55%, #BA1A1A 100%);
+    }
+    .vae-reconstructed-filter {
+      filter: saturate(1.12) contrast(0.92) brightness(1.04) blur(0.6px);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Application Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-gutter-sm">
+              <h1 class="font-display text-headline-lg text-light-on-surface leading-none" data-design-text-token="headline-lg">CropLens VAE</h1>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">v1.4 · Unsupervised</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Early Crop Stress Detection &amp; Anomaly Mapping via Variational Autoencoder
+            </p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary app navigation" class="flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant">
+          <a href="../crop-stress-lab/CropStressAnomalyLab.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant">
+            <span data-design-text-token="label-sm">Anomaly Lab</span>
+          </a>
+          <a href="../model-effectiveness/ModelEffectiveness.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Effectiveness</span>
+          </a>
+          <a href="../universal-impact/UniversalImpactDashboard.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Universal Impact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">VAE-256 Model Ready</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dual-Column Lab Workspace -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-page-margin py-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- LEFT 65% (8 cols): Interactive Visual Inspection Stage -->
+        <section class="lg:col-span-8 flex flex-col gap-gutter-md" aria-label="Visual Inspection Stage">
+
+          <!-- Stage Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <!-- Stage Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 id="stage-specimen-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                    Maize Seedling — Uploaded Capture
+                  </h2>
+                  <span id="stage-status-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Early Stress Detected</span>
+                  </span>
+                </div>
+                <p id="stage-specimen-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  256×256 RGB normalized input · Localized stem-base lesion &amp; leaf-tip stress
+                </p>
+              </div>
+
+              <!-- View Mode Tabs -->
+              <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+                <div role="tablist" aria-label="Inspection view mode" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant">
+                  <button role="tab" id="tab-triview" aria-selected="true" aria-controls="panel-triview" tabindex="0" onclick="switchViewMode(&#39;triview&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_column</span>
+                    <span data-design-text-token="label-sm">Tri-View</span>
+                  </button>
+                  <button role="tab" id="tab-overlay" aria-selected="false" aria-controls="panel-overlay" tabindex="-1" onclick="switchViewMode(&#39;overlay&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers</span>
+                    <span data-design-text-token="label-sm">Heatmap Overlay</span>
+                  </button>
+                  <button role="tab" id="tab-curtain" aria-selected="false" aria-controls="panel-curtain" tabindex="-1" onclick="switchViewMode(&#39;curtain&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">compare</span>
+                    <span data-design-text-token="label-sm">Split Compare</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 1: Tri-View (Original / Reconstructed / Anomaly Heatmap) -->
+            <div role="tabpanel" id="panel-triview" aria-labelledby="tab-triview" tabindex="0">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+                <!-- 1. Original Crop Image -->
+                <div class="flex flex-col gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">1. Original Input</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">RGB</span>
+                  </div>
+                  <div class="relative aspect-[4/3] w-full overflow-hidden rounded bg-light-surface-container">
+                    <img id="img-original" src="https://lh3.googleusercontent.com/aida/ALJJyrDgs_93W-Rk0DkzLgRD8KrMjxoelDTnS8y1EbelIq9dFuQQSMYoeQORA9zd3vurcWZFD2mba7JVcmTqmL20AAROVLanlrAW_eZcJGXpBxLgfeJp7yGMyHhjjADzHRZZN2jADti88FaCEWxydnM0zvCfc9-pZl4Q8jHhHHNhuHUPsspOB1vWIuZQDDKWMxqWUSo84em64tNYOEB3LF5YhHgUUaIeV5KopENYc8NuizTYMeNHbIf4gkbgTw" alt="Original crop specimen image" class="w-full h-full object-cover" data-stitch-original-src="6eaf03172d870423===../../uploads/images-adfe2d.jpg">
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Raw field capture preprocessed to 256×256.
+                  </p>
+                </div>
+
+                <!-- 2. VAE Reconstructed Image -->
+                <div class="flex flex-col gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">2. VAE Reconstructed</span>
+                    <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Healthy Prior</span>
+                  </div>
+                  <div class="relative aspect-[4/3] w-full overflow-hidden rounded bg-light-surface-container">
+                    <img id="img-reconstructed" src="https://lh3.googleusercontent.com/aida/ALJJyrDgs_93W-Rk0DkzLgRD8KrMjxoelDTnS8y1EbelIq9dFuQQSMYoeQORA9zd3vurcWZFD2mba7JVcmTqmL20AAROVLanlrAW_eZcJGXpBxLgfeJp7yGMyHhjjADzHRZZN2jADti88FaCEWxydnM0zvCfc9-pZl4Q8jHhHHNhuHUPsspOB1vWIuZQDDKWMxqWUSo84em64tNYOEB3LF5YhHgUUaIeV5KopENYc8NuizTYMeNHbIf4gkbgTw" alt="VAE healthy baseline reconstruction" class="w-full h-full object-cover vae-reconstructed-filter" data-stitch-original-src="6eaf03172d870423===../../uploads/images-adfe2d.jpg">
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Expected healthy leaf pattern decoded from latent space.
+                  </p>
+                </div>
+
+                <!-- 3. Anomaly Heatmap -->
+                <div class="flex flex-col gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">3. Anomaly Heatmap</span>
+                    <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">|x − x̂|²</span>
+                  </div>
+                  <div class="relative aspect-[4/3] w-full overflow-hidden rounded bg-light-surface-container">
+                    <img id="img-heatmap-base" src="https://lh3.googleusercontent.com/aida/ALJJyrDgs_93W-Rk0DkzLgRD8KrMjxoelDTnS8y1EbelIq9dFuQQSMYoeQORA9zd3vurcWZFD2mba7JVcmTqmL20AAROVLanlrAW_eZcJGXpBxLgfeJp7yGMyHhjjADzHRZZN2jADti88FaCEWxydnM0zvCfc9-pZl4Q8jHhHHNhuHUPsspOB1vWIuZQDDKWMxqWUSo84em64tNYOEB3LF5YhHgUUaIeV5KopENYc8NuizTYMeNHbIf4gkbgTw" alt="Crop anomaly heatmap" class="w-full h-full object-cover brightness-75 saturate-50" data-stitch-original-src="6eaf03172d870423===../../uploads/images-adfe2d.jpg">
+                    <div id="triview-heatmap-layer" class="absolute inset-0 pointer-events-none transition-opacity duration-surface-enter" style="background: radial-gradient(circle at 65% 68%, rgba(186,26,26,0.84) 0%, rgba(217,119,6,0.56) 22%, rgba(31,108,58,0.16) 56%, transparent 82%), radial-gradient(circle at 70% 18%, rgba(217,119,6,0.62) 0%, rgba(31,108,58,0.14) 38%, transparent 65%);"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Warm amber &amp; crimson zones indicate elevated MSE error.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: Heatmap Overlay with Interactive Controls -->
+            <div role="tabpanel" id="panel-overlay" aria-labelledby="tab-overlay" tabindex="0" hidden>
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container">
+                  <img id="img-overlay-base" src="https://lh3.googleusercontent.com/aida/ALJJyrDgs_93W-Rk0DkzLgRD8KrMjxoelDTnS8y1EbelIq9dFuQQSMYoeQORA9zd3vurcWZFD2mba7JVcmTqmL20AAROVLanlrAW_eZcJGXpBxLgfeJp7yGMyHhjjADzHRZZN2jADti88FaCEWxydnM0zvCfc9-pZl4Q8jHhHHNhuHUPsspOB1vWIuZQDDKWMxqWUSo84em64tNYOEB3LF5YhHgUUaIeV5KopENYc8NuizTYMeNHbIf4gkbgTw" alt="Interactive crop anomaly heatmap overlay" class="w-full h-full object-cover" data-stitch-original-src="6eaf03172d870423===../../uploads/images-adfe2d.jpg">
+                  <div id="overlay-heatmap-layer" class="absolute inset-0 pointer-events-none transition-opacity duration-state-change" style="opacity: 0.75; background: radial-gradient(circle at 65% 68%, rgba(186,26,26,0.84) 0%, rgba(217,119,6,0.56) 22%, rgba(31,108,58,0.16) 56%, transparent 82%), radial-gradient(circle at 70% 18%, rgba(217,119,6,0.62) 0%, rgba(31,108,58,0.14) 38%, transparent 65%);"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Heatmap Opacity</span>
+                      <span id="opacity-val" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">75%</span>
+                    </div>
+                    <input id="slider-opacity" type="range" min="0" max="100" value="75" oninput="updateHeatmapOpacity(this.value)" class="w-full accent-light-primary cursor-pointer">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">MSE Anomaly Threshold</span>
+                      <span id="threshold-val" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.042</span>
+                    </div>
+                    <input id="slider-threshold" type="range" min="15" max="110" value="42" oninput="updateThreshold(this.value)" class="w-full accent-light-primary cursor-pointer">
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 3: Split Curtain Compare -->
+            <div role="tabpanel" id="panel-curtain" aria-labelledby="tab-curtain" tabindex="0" hidden>
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container select-none">
+                  <!-- Right side (Anomaly Heatmap) -->
+                  <img id="img-curtain-right" src="https://lh3.googleusercontent.com/aida/ALJJyrDgs_93W-Rk0DkzLgRD8KrMjxoelDTnS8y1EbelIq9dFuQQSMYoeQORA9zd3vurcWZFD2mba7JVcmTqmL20AAROVLanlrAW_eZcJGXpBxLgfeJp7yGMyHhjjADzHRZZN2jADti88FaCEWxydnM0zvCfc9-pZl4Q8jHhHHNhuHUPsspOB1vWIuZQDDKWMxqWUSo84em64tNYOEB3LF5YhHgUUaIeV5KopENYc8NuizTYMeNHbIf4gkbgTw" alt="Anomaly heatmap comparison" class="w-full h-full object-cover brightness-75 saturate-50" data-stitch-original-src="6eaf03172d870423===../../uploads/images-adfe2d.jpg">
+                  <div id="curtain-heatmap-layer" class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 65% 68%, rgba(186,26,26,0.84) 0%, rgba(217,119,6,0.56) 22%, rgba(31,108,58,0.16) 56%, transparent 82%), radial-gradient(circle at 70% 18%, rgba(217,119,6,0.62) 0%, rgba(31,108,58,0.14) 38%, transparent 65%);"></div>
+                  <!-- Left side clipped (Original) -->
+                  <div id="curtain-left-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                    <img id="img-curtain-left" src="https://lh3.googleusercontent.com/aida/ALJJyrDgs_93W-Rk0DkzLgRD8KrMjxoelDTnS8y1EbelIq9dFuQQSMYoeQORA9zd3vurcWZFD2mba7JVcmTqmL20AAROVLanlrAW_eZcJGXpBxLgfeJp7yGMyHhjjADzHRZZN2jADti88FaCEWxydnM0zvCfc9-pZl4Q8jHhHHNhuHUPsspOB1vWIuZQDDKWMxqWUSo84em64tNYOEB3LF5YhHgUUaIeV5KopENYc8NuizTYMeNHbIf4gkbgTw" alt="Original crop input comparison" class="w-full h-full object-cover" data-stitch-original-src="6eaf03172d870423===../../uploads/images-adfe2d.jpg">
+                  </div>
+                  <!-- Divider Line -->
+                  <div id="curtain-divider" class="absolute top-0 bottom-0 w-0.5 bg-light-surface-container-lowest pointer-events-none" style="left: 50%;"></div>
+                </div>
+                <label class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="font-label text-label-sm text-light-on-surface shrink-0" data-design-text-token="label-sm">Original</span>
+                  <input id="slider-curtain" type="range" min="5" max="95" value="50" oninput="updateCurtain(this.value)" class="w-full accent-light-primary cursor-pointer">
+                  <span class="font-label text-label-sm text-light-on-surface shrink-0" data-design-text-token="label-sm">Anomaly Map</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Heatmap Intensity Scale + Primary Action Row -->
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="w-44 h-2.5 rounded-full heatmap-legend-bar" aria-hidden="true"></div>
+                  <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">0.00 Healthy</span>
+                    <span data-design-text-token="mono-sm">0.15+ Severe</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="saveCurrentScan()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+                  <span data-design-text-token="label-lg">Save Scan Result</span>
+                </button>
+                <button id="btn-run-vae" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="runVaeAnalysis()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">biotech</span>
+                  <span data-design-text-token="label-lg">Run VAE Analysis</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pipeline Status & SRS 4.2 AI Verification Notice -->
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true">verified_user</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                AI-based predictions use VAE reconstruction error and should be verified by an agricultural expert before field treatment.
+              </p>
+            </div>
+            <span id="pipeline-status" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+              Inference: 42 ms · Latent z=64
+            </span>
+          </div>
+
+          <!-- Saved Scan History Table (FR8 Result Storage) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Saved Scan History</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Click any stored detection record to reload its anomaly map and MSE breakdown.
+                </p>
+              </div>
+              <span id="history-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-[24px] px-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm tabular-nums">
+                <span data-design-text-token="mono-sm">5</span>
+              </span>
+            </header>
+
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">
+                      <span data-design-text-token="label-sm">Specimen</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">
+                      <span data-design-text-token="label-sm">Mean MSE</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">
+                      <span data-design-text-token="label-sm">Affected Area</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">
+                      <span data-design-text-token="label-sm">Diagnosis</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody" class="divide-y divide-light-outline-variant">
+                  <tr onclick="selectSpecimen(&#39;uploaded&#39;)" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Maize Seedling — Uploaded</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.0714</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">16.8%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary"><span data-design-text-token="label-sm">Early Stress</span></td>
+                  </tr>
+                  <tr onclick="selectSpecimen(&#39;maize&#39;)" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Maize — Plot B4</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.0842</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">24.6%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary"><span data-design-text-token="label-sm">Early Stress</span></td>
+                  </tr>
+                  <tr onclick="selectSpecimen(&#39;wheat&#39;)" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Wheat — North Canopy</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.0148</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">1.8%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-secondary"><span data-design-text-token="label-sm">Healthy Baseline</span></td>
+                  </tr>
+                  <tr onclick="selectSpecimen(&#39;tomato&#39;)" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Tomato — Greenhouse 2</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.1194</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">38.2%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-error"><span data-design-text-token="label-sm">High Anomaly</span></td>
+                  </tr>
+                  <tr onclick="selectSpecimen(&#39;rice&#39;)" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Rice — Paddy Sector 7</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.0675</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">19.4%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary"><span data-design-text-token="label-sm">Early Stress</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- RIGHT 35% (4 cols): Upload Dropzone, Sample Switcher & MSE Telemetry -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md" aria-label="Upload and Diagnostic Telemetry">
+
+          <!-- Reconstruction Error (MSE) Summary Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">VAE Diagnostic Telemetry</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MSE Loss</span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Mean Error (MSE)</span>
+                <span id="metric-mse" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">0.0714</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Affected Area</span>
+                <span id="metric-area" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">16.8%</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-gutter-sm border-y border-light-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Peak Anomaly Intensity</span>
+              <span id="metric-peak" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">0.136</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Agronomic Summary</span>
+              <p id="metric-summary" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Localized lesion detected at the lower stem base with mild tip yellowing. Upper canopy leaves remain within healthy VAE bounds.
+              </p>
+            </div>
+          </article>
+
+          <!-- Upload Crop Image Dropzone (FR1) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Upload Crop Image</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Upload a leaf or aerial field photo (JPG, PNG) to run unsupervised VAE anomaly mapping.
+              </p>
+            </header>
+
+            <label for="crop-file-input" class="rounded-md border border-dashed border-light-outline bg-light-surface-container-low hover:bg-light-surface-container p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">add_photo_alternate</span>
+              <span id="upload-filename" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                Choose JPG or PNG file
+              </span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Auto-resized to 256×256 RGB
+              </span>
+              <input id="crop-file-input" type="file" accept="image/png,image/jpeg" class="sr-only" onchange="handleFileUpload(event)">
+            </label>
+          </article>
+
+          <!-- Instant Sample Switcher -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sample Crop Specimens</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Switch between field &amp; drone presets to compare healthy vs. stressed reconstructions.
+              </p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div role="button" tabindex="0" onclick="selectSpecimen(&#39;uploaded&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgs_93W-Rk0DkzLgRD8KrMjxoelDTnS8y1EbelIq9dFuQQSMYoeQORA9zd3vurcWZFD2mba7JVcmTqmL20AAROVLanlrAW_eZcJGXpBxLgfeJp7yGMyHhjjADzHRZZN2jADti88FaCEWxydnM0zvCfc9-pZl4Q8jHhHHNhuHUPsspOB1vWIuZQDDKWMxqWUSo84em64tNYOEB3LF5YhHgUUaIeV5KopENYc8NuizTYMeNHbIf4gkbgTw" alt="Maize Seedling Uploaded" class="w-12 h-12 rounded object-cover shrink-0" data-stitch-original-src="6eaf03172d870423===../../uploads/images-adfe2d.jpg">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Maize Seedling — Uploaded</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">0.071</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Stem-base lesion &amp; tip stress</p>
+                </div>
+              </div>
+
+              <div role="button" tabindex="0" onclick="selectSpecimen(&#39;maize&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4Ec0vOyBuibybW3eh2EKdGtVw7V76wiWrbztInvs_pE0CmW2fS1qdCVoNLiBzgJ1LV-Sr-kFEEVipGw58bBigV6Wj2i-2KpRLmHZ5AzjUN6Mp4HI6_KctlW5vJdtWwR6UBI5qbhEBUwxwDwNnyxpv57uMb8y01hf17fjsZf7GMP97sS4oH6MqeNjK0XpX0IA7TMzA_P_MjpbYKjtrjSGxgGgdT6YtvYXkE9jF0uJL52TrA2xbAoEG2wWS25w" alt="Maize Plot B4" class="w-12 h-12 rounded object-cover shrink-0" data-stitch-original-src="187d59042e4f44d6===../../images/crop_maize_stressed.jpg">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Maize — Plot B4</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">0.084</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Early nitrogen chlorosis</p>
+                </div>
+              </div>
+
+              <div role="button" tabindex="0" onclick="selectSpecimen(&#39;wheat&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjaRwQRvmL7JMXAHsnqn4YPwWsotBVjNphJ1NHMMkqlbIU9XxKYOIySjGfYZ-n8ZpS3u1du1zr5pOm1rtxCT7adzx3eUvNscfjJQ8h1O7JhJzVUDNFjeRcUEBM4bgMHtLcN7YzzYLRQ7CAvx3X6PwJ9pqIRgJWXTFbrmV5F1EbWmoPV5kwExVe1RnFCe-evtH-l4-PdEU7A_qG-1wq1v0b44mXiN-sSTUucskrj_s1phCIi3e0FoAIekEH" alt="Wheat North Canopy" class="w-12 h-12 rounded object-cover shrink-0" data-stitch-original-src="d620216ffb7f8db6===../../images/crop_wheat_healthy.jpg">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Wheat — North Canopy</span>
+                    <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">0.015</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Healthy baseline canopy</p>
+                </div>
+              </div>
+
+              <div role="button" tabindex="0" onclick="selectSpecimen(&#39;tomato&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0mu7SjQE3mKrcRfv5WLip0ske0KHUgaZpnB2bgUgIH5MwKtFMhntTX-H7_ZVnI8s2Or5vOUle7LpBYs7_Pu6-l9uFEC4ovrCSPUzitMsAVVYxUH40fdgq4rK0EnhUm4shPrhKboKiVTC2Zsi8-sW7pp47gQrxq5pg-RRzdvgVFL5ZgkuyhlTHdV81mxfK92EhzfFuFH61HVPvS-zDruv5Pk8UREl0F9GG0JEkj9DyTIkPrgsYluYAUo0A3Q" alt="Tomato Greenhouse 2" class="w-12 h-12 rounded object-cover shrink-0" data-stitch-original-src="3968c1f97c7238aa===../../images/crop_tomato_blight.jpg">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Tomato — Greenhouse 2</span>
+                    <span class="font-mono text-mono-sm text-light-error tabular-nums" data-design-text-token="mono-sm">0.119</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Early fungal leaf blight</p>
+                </div>
+              </div>
+
+              <div role="button" tabindex="0" onclick="selectSpecimen(&#39;rice&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDe0chPJ4NqEBovlR-JxUh00oDR1TG0OcXf-3fYdWZcMPgFxStw_75KemRAYugRuCBXZ1T6WWU1gjJctPOu-aUOK5in42vDmrJcNBODxQzXiv5pSch5ovQ4EbzGEO_P-UY_ne8s4dX3hLBlmE2KXLGnmtszOWZ4MuMitLMMTer6TcjnWzb0mVqpwce0tInXCM50dNP2hjhgGrpmDxvmzOWgbFjhTd7uJquJmZaWkhUXZund9rza8M0Jbija" alt="Rice Paddy Sector 7" class="w-12 h-12 rounded object-cover shrink-0" data-stitch-original-src="e724d4eb2ca91efa===../../images/crop_rice_drought.jpg">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Rice — Paddy Sector 7</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">0.068</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Aerial drought stress patch</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="6eaf03172d870423===../../uploads/images-adfe2d.jpg|||187d59042e4f44d6===../../images/crop_maize_stressed.jpg|||d620216ffb7f8db6===../../images/crop_wheat_healthy.jpg|||3968c1f97c7238aa===../../images/crop_tomato_blight.jpg|||e724d4eb2ca91efa===../../images/crop_rice_drought.jpg">
+    const SPECIMENS = {
+      uploaded: {
+        title: 'Maize Seedling — Uploaded Capture',
+        subtitle: '256×256 RGB normalized input · Localized stem-base lesion & leaf-tip stress',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDgs_93W-Rk0DkzLgRD8KrMjxoelDTnS8y1EbelIq9dFuQQSMYoeQORA9zd3vurcWZFD2mba7JVcmTqmL20AAROVLanlrAW_eZcJGXpBxLgfeJp7yGMyHhjjADzHRZZN2jADti88FaCEWxydnM0zvCfc9-pZl4Q8jHhHHNhuHUPsspOB1vWIuZQDDKWMxqWUSo84em64tNYOEB3LF5YhHgUUaIeV5KopENYc8NuizTYMeNHbIf4gkbgTw',
+        mse: '0.0714',
+        area: '16.8%',
+        peak: '0.136',
+        badgeText: 'Early Stress Detected',
+        badgeClass: 'bg-light-surface-variant text-light-on-surface-variant',
+        summary: 'Localized lesion detected at the lower stem base with mild tip yellowing. Upper canopy leaves remain within healthy VAE bounds.',
+        heatmap: 'radial-gradient(circle at 65% 68%, rgba(186,26,26,0.84) 0%, rgba(217,119,6,0.56) 22%, rgba(31,108,58,0.16) 56%, transparent 82%), radial-gradient(circle at 70% 18%, rgba(217,119,6,0.62) 0%, rgba(31,108,58,0.14) 38%, transparent 65%)'
+      },
+      maize: {
+        title: 'Maize — Plot B4',
+        subtitle: '256×256 RGB normalized input · Early nitrogen chlorosis along leaf midrib',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4Ec0vOyBuibybW3eh2EKdGtVw7V76wiWrbztInvs_pE0CmW2fS1qdCVoNLiBzgJ1LV-Sr-kFEEVipGw58bBigV6Wj2i-2KpRLmHZ5AzjUN6Mp4HI6_KctlW5vJdtWwR6UBI5qbhEBUwxwDwNnyxpv57uMb8y01hf17fjsZf7GMP97sS4oH6MqeNjK0XpX0IA7TMzA_P_MjpbYKjtrjSGxgGgdT6YtvYXkE9jF0uJL52TrA2xbAoEG2wWS25w',
+        mse: '0.0842',
+        area: '24.6%',
+        peak: '0.148',
+        badgeText: 'Early Stress Detected',
+        badgeClass: 'bg-light-surface-variant text-light-on-surface-variant',
+        summary: 'Localized chlorophyll loss detected along lower leaf margins. Inspect Plot B4 for early nitrogen deficiency.',
+        heatmap: 'radial-gradient(circle at 62% 44%, rgba(186,26,26,0.78) 0%, rgba(217,119,6,0.52) 26%, rgba(31,108,58,0.18) 62%, transparent 85%), radial-gradient(circle at 34% 68%, rgba(217,119,6,0.65) 0%, rgba(31,108,58,0.15) 45%, transparent 72%)'
+      },
+      wheat: {
+        title: 'Wheat — North Canopy',
+        subtitle: '256×256 RGB normalized input · Uniform chlorophyll density across canopy',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCjaRwQRvmL7JMXAHsnqn4YPwWsotBVjNphJ1NHMMkqlbIU9XxKYOIySjGfYZ-n8ZpS3u1du1zr5pOm1rtxCT7adzx3eUvNscfjJQ8h1O7JhJzVUDNFjeRcUEBM4bgMHtLcN7YzzYLRQ7CAvx3X6PwJ9pqIRgJWXTFbrmV5F1EbWmoPV5kwExVe1RnFCe-evtH-l4-PdEU7A_qG-1wq1v0b44mXiN-sSTUucskrj_s1phCIi3e0FoAIekEH',
+        mse: '0.0148',
+        area: '1.8%',
+        peak: '0.031',
+        badgeText: 'Healthy Baseline',
+        badgeClass: 'bg-light-secondary-container text-light-on-secondary-container',
+        summary: 'Reconstruction closely matches healthy VAE training distribution. No significant crop stress anomalies found.',
+        heatmap: 'radial-gradient(circle at 50% 50%, rgba(31,108,58,0.28) 0%, rgba(31,108,58,0.12) 60%, transparent 90%)'
+      },
+      tomato: {
+        title: 'Tomato — Greenhouse 2',
+        subtitle: '256×256 RGB normalized input · Necrotic spots & foliar blight clusters',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrA0mu7SjQE3mKrcRfv5WLip0ske0KHUgaZpnB2bgUgIH5MwKtFMhntTX-H7_ZVnI8s2Or5vOUle7LpBYs7_Pu6-l9uFEC4ovrCSPUzitMsAVVYxUH40fdgq4rK0EnhUm4shPrhKboKiVTC2Zsi8-sW7pp47gQrxq5pg-RRzdvgVFL5ZgkuyhlTHdV81mxfK92EhzfFuFH61HVPvS-zDruv5Pk8UREl0F9GG0JEkj9DyTIkPrgsYluYAUo0A3Q',
+        mse: '0.1194',
+        area: '38.2%',
+        peak: '0.192',
+        badgeText: 'High Anomaly',
+        badgeClass: 'bg-light-error-container text-light-on-error-container',
+        summary: 'High reconstruction error concentrated around leaf margins. Recommend immediate inspection for early fungal blight.',
+        heatmap: 'radial-gradient(circle at 46% 48%, rgba(186,26,26,0.84) 0%, rgba(217,119,6,0.58) 32%, rgba(31,108,58,0.14) 68%, transparent 90%), radial-gradient(circle at 72% 32%, rgba(186,26,26,0.72) 0%, transparent 45%)'
+      },
+      rice: {
+        title: 'Rice — Paddy Sector 7',
+        subtitle: '256×256 UAV aerial input · Sub-canopy moisture stress patches',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDe0chPJ4NqEBovlR-JxUh00oDR1TG0OcXf-3fYdWZcMPgFxStw_75KemRAYugRuCBXZ1T6WWU1gjJctPOu-aUOK5in42vDmrJcNBODxQzXiv5pSch5ovQ4EbzGEO_P-UY_ne8s4dX3hLBlmE2KXLGnmtszOWZ4MuMitLMMTer6TcjnWzb0mVqpwce0tInXCM50dNP2hjhgGrpmDxvmzOWgbFjhTd7uJquJmZaWkhUXZund9rza8M0Jbija',
+        mse: '0.0675',
+        area: '19.4%',
+        peak: '0.124',
+        badgeText: 'Early Stress Detected',
+        badgeClass: 'bg-light-surface-variant text-light-on-surface-variant',
+        summary: 'Warm ochre anomalies in central paddy rows suggest early water deficit. Check irrigation channel flow.',
+        heatmap: 'radial-gradient(circle at 54% 56%, rgba(217,119,6,0.78) 0%, rgba(186,26,26,0.48) 28%, rgba(31,108,58,0.16) 62%, transparent 88%)'
+      }
+    };
+
+    let currentKey = 'maize';
+
+    function selectSpecimen(key) {
+      const s = SPECIMENS[key];
+      if (!s) return;
+      currentKey = key;
+      document.getElementById('stage-specimen-title').textContent = s.title;
+      document.getElementById('stage-specimen-subtitle').textContent = s.subtitle;
+      document.getElementById('img-original').src = s.img;
+      document.getElementById('img-reconstructed').src = s.img;
+      document.getElementById('img-heatmap-base').src = s.img;
+      document.getElementById('img-overlay-base').src = s.img;
+      document.getElementById('img-curtain-left').src = s.img;
+      document.getElementById('img-curtain-right').src = s.img;
+
+      document.getElementById('triview-heatmap-layer').style.background = s.heatmap;
+      document.getElementById('overlay-heatmap-layer').style.background = s.heatmap;
+      document.getElementById('curtain-heatmap-layer').style.background = s.heatmap;
+
+      document.getElementById('metric-mse').textContent = s.mse;
+      document.getElementById('metric-area').textContent = s.area;
+      document.getElementById('metric-peak').textContent = s.peak;
+      document.getElementById('metric-summary').textContent = s.summary;
+
+      const badge = document.getElementById('stage-status-badge');
+      badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ' + s.badgeClass;
+      badge.querySelector('span').textContent = s.badgeText;
+    }
+
+    function switchViewMode(mode) {
+      const modes = ['triview', 'overlay', 'curtain'];
+      modes.forEach(m => {
+        const tab = document.getElementById('tab-' + m);
+        const panel = document.getElementById('panel-' + m);
+        const active = m === mode;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+        if (active) {
+          tab.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant transition-colors duration-state-change';
+          panel.removeAttribute('hidden');
+        } else {
+          tab.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function updateHeatmapOpacity(val) {
+      document.getElementById('opacity-val').textContent = val + '%';
+      document.getElementById('overlay-heatmap-layer').style.opacity = (val / 100).toFixed(2);
+    }
+
+    function updateThreshold(val) {
+      const threshold = (val / 1000).toFixed(3);
+      document.getElementById('threshold-val').textContent = threshold;
+      const scale = Math.max(0.25, 1.25 - (val / 110));
+      document.getElementById('overlay-heatmap-layer').style.filter = `contrast(${(1 + (110 - val) / 100).toFixed(2)})`;
+      document.getElementById('triview-heatmap-layer').style.opacity = scale.toFixed(2);
+    }
+
+    function updateCurtain(val) {
+      document.getElementById('curtain-left-clip').style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      document.getElementById('curtain-divider').style.left = val + '%';
+    }
+
+    function runVaeAnalysis() {
+      const status = document.getElementById('pipeline-status');
+      const btn = document.getElementById('btn-run-vae');
+      btn.disabled = true;
+      status.textContent = 'Preprocessing 256×256 → Encoding Latent z=64...';
+      setTimeout(() => {
+        btn.disabled = false;
+        const ms = Math.floor(36 + Math.random() * 14);
+        status.textContent = `Inference: ${ms} ms · Latent z=64 · Complete`;
+      }, 450);
+    }
+
+    function saveCurrentScan() {
+      const tbody = document.getElementById('history-tbody');
+      const title = document.getElementById('stage-specimen-title').textContent;
+      const mse = document.getElementById('metric-mse').textContent;
+      const area = document.getElementById('metric-area').textContent;
+      const badgeText = document.getElementById('stage-status-badge').textContent.trim();
+
+      const row = document.createElement('tr');
+      row.className = 'hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change';
+      row.innerHTML = `
+        <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">${title} (Saved)</span></td>
+        <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">${mse}</span></td>
+        <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">${area}</span></td>
+        <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary"><span data-design-text-token="label-sm">${badgeText}</span></td>
+      `;
+      tbody.prepend(row);
+      const countBadge = document.getElementById('history-count-badge').querySelector('span');
+      countBadge.textContent = String(tbody.querySelectorAll('tr').length);
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      document.getElementById('upload-filename').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const url = e.target.result;
+        ['img-original', 'img-reconstructed', 'img-heatmap-base', 'img-overlay-base', 'img-curtain-left', 'img-curtain-right'].forEach(id => {
+          document.getElementById(id).src = url;
+        });
+        document.getElementById('stage-specimen-title').textContent = file.name.replace(/\.[^.]+$/, '');
+        document.getElementById('stage-specimen-subtitle').textContent = 'Uploaded crop image · 256×256 RGB normalized';
+        runVaeAnalysis();
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+
+
+</body></html>

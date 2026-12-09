@@ -1,0 +1,6 @@
+{
+  "name": "CropLens VAE",
+  "description": "Early Crop Stress Detection & Anomaly Mapping via Variational Autoencoder — interactive anomaly lab, model effectiveness benchmarks, and universal agricultural impact overview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropLens VAE — Effectiveness &amp; Benchmarks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="26f08675edbffcae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#1F6C3A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A4F1B2',
+        'light-on-secondary-container': '#24703E',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#8BD79B',
+        'dark-on-secondary': '#003918',
+        'dark-secondary-container': '#005829',
+        'dark-on-secondary-container': '#81CC90',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Application Header (matches CropLens VAE shell) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-gutter-sm">
+              <h1 class="font-display text-headline-lg text-light-on-surface leading-none" data-design-text-token="headline-lg">CropLens VAE</h1>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Effectiveness &amp; Benchmarks</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Unsupervised Early Crop Stress Evaluation · Batch B14
+            </p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary app navigation" class="flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant">
+          <a href="../crop-stress-lab/CropStressAnomalyLab.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Anomaly Lab</span>
+          </a>
+          <a href="../model-effectiveness/ModelEffectiveness.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant">
+            <span data-design-text-token="label-sm">Effectiveness</span>
+          </a>
+          <a href="../universal-impact/UniversalImpactDashboard.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Universal Impact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">VAE-256 Model Ready</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Top 4 KPI Summary Row -->
+      <section aria-label="Key Effectiveness Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Early Detection Lead</span>
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">schedule</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">4–7 Days</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Earlier than manual visual field scouting</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Anomaly ROC-AUC</span>
+            <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">analytics</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">0.946</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Across 4 crop species &amp; 1,240 test frames</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Stress Labels Needed</span>
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true">label_off</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">0%</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Trained strictly on healthy crop baselines</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Mean Inference Time</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">speed</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">42 ms</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Per 256×256 normalized RGB image</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Row: Per-Crop Effectiveness & MSE Separation -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left 7 cols: Interactive Crop-Type Effectiveness -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                Healthy vs. Stressed MSE Separation
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Clear reconstruction-error gap enables reliable thresholding at τ = 0.042.
+              </p>
+            </div>
+
+            <!-- Crop Filter Tabs -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Filter effectiveness by crop" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant">
+                <button role="tab" id="crop-tab-all" aria-selected="true" tabindex="0" onclick="selectCrop(&#39;all&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">All</span>
+                </button>
+                <button role="tab" id="crop-tab-maize" aria-selected="false" tabindex="-1" onclick="selectCrop(&#39;maize&#39;)" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Maize</span>
+                </button>
+                <button role="tab" id="crop-tab-wheat" aria-selected="false" tabindex="-1" onclick="selectCrop(&#39;wheat&#39;)" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Wheat</span>
+                </button>
+                <button role="tab" id="crop-tab-tomato" aria-selected="false" tabindex="-1" onclick="selectCrop(&#39;tomato&#39;)" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Tomato</span>
+                </button>
+                <button role="tab" id="crop-tab-rice" aria-selected="false" tabindex="-1" onclick="selectCrop(&#39;rice&#39;)" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Rice</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MSE Distribution Comparison Bars -->
+          <div class="flex flex-col gap-gutter-md py-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Healthy Baseline (Mean MSE)</span>
+                <span id="bar-healthy-val" class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">0.0148</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="bar-healthy-fill" class="h-full rounded-full bg-light-secondary transition-all duration-surface-enter" style="width: 14%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Early Stress (Mean MSE)</span>
+                <span id="bar-early-val" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">0.0758</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="bar-early-fill" class="h-full rounded-full bg-light-primary transition-all duration-surface-enter" style="width: 58%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Severe Anomaly (Mean MSE)</span>
+                <span id="bar-severe-val" class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">0.1240</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="bar-severe-fill" class="h-full rounded-full bg-light-error transition-all duration-surface-enter" style="width: 88%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Per-Crop Precision / Recall / F1 Summary -->
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Precision</span>
+              <span id="metric-precision" class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">92.4%</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Recall (Early)</span>
+              <span id="metric-recall" class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">94.1%</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">F1-Score</span>
+              <span id="metric-f1" class="font-mono text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">93.2%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 5 cols: Why VAE Excels -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Why Unsupervised VAE</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Core advantages over supervised classifiers and manual scouting.
+            </p>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dataset</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Zero Diseased Labels Required</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Learns normal healthy crop appearance alone, detecting novel pests, nutrient deficits, or drought without exhaustive class labels.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gradient</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pixel-Level Anomaly Heatmaps</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Pinpoints exact stressed leaf regions and field patches rather than outputting a single opaque image-level label.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">savings</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cost-Effective &amp; Scalable</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Runs on standard laptop or edge hardware (42 ms/frame) and extends cleanly to UAV drone imagery and IoT sensors.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Row: Method Benchmark Table -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Comparative Method Benchmark</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Comparison against existing manual and supervised approaches cited in the Batch B14 Literature Survey.
+            </p>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Proposed System</span>
+          </span>
+        </header>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Approach</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Labeled Stress Data</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Early Stress Sensitivity</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Spatial Localization</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Field Scalability</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Manual Field Inspection</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">None (Expert labor)</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Low (Late symptoms)</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Visual notes only</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Low</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Handcrafted Color Thresholds</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Rule tuning</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Moderate (Lighting sensitive)</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Binary mask</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Moderate</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Supervised CNN Classifier</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Large labeled dataset</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">High (Known classes only)</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Grad-CAM approx.</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Moderate</span></td>
+              </tr>
+              <tr class="bg-light-surface-container-low">
+                <td class="px-gutter-md py-gutter-sm font-title text-title-md text-light-primary"><span data-design-text-token="title-md">CropLens VAE (Proposed)</span></td>
+                <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-secondary"><span data-design-text-token="label-sm">Healthy images only</span></td>
+                <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-secondary"><span data-design-text-token="label-sm">High (4–7 days earlier)</span></td>
+                <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-secondary"><span data-design-text-token="label-sm">Exact MSE Anomaly Heatmap</span></td>
+                <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-secondary"><span data-design-text-token="label-sm">High (Web + UAV ready)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    const CROP_DATA = {
+      all:    { healthy: '0.0148', hw: '14%', early: '0.0758', ew: '58%', severe: '0.1240', sw: '88%', p: '92.4%', r: '94.1%', f1: '93.2%' },
+      maize:  { healthy: '0.0152', hw: '15%', early: '0.0842', ew: '64%', severe: '0.1310', sw: '91%', p: '93.1%', r: '94.8%', f1: '93.9%' },
+      wheat:  { healthy: '0.0148', hw: '14%', early: '0.0640', ew: '49%', severe: '0.1120', sw: '80%', p: '94.0%', r: '92.5%', f1: '93.2%' },
+      tomato: { healthy: '0.0161', hw: '16%', early: '0.0890', ew: '68%', severe: '0.1194', sw: '86%', p: '91.8%', r: '95.2%', f1: '93.5%' },
+      rice:   { healthy: '0.0139', hw: '13%', early: '0.0675', ew: '52%', severe: '0.1180', sw: '84%', p: '90.6%', r: '93.4%', f1: '92.0%' }
+    };
+
+    function selectCrop(crop) {
+      const d = CROP_DATA[crop];
+      if (!d) return;
+      ['all', 'maize', 'wheat', 'tomato', 'rice'].forEach(c => {
+        const tab = document.getElementById('crop-tab-' + c);
+        const active = c === crop;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+        tab.className = active
+          ? 'px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant transition-colors duration-state-change'
+          : 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+      });
+      document.getElementById('bar-healthy-val').textContent = d.healthy;
+      document.getElementById('bar-healthy-fill').style.width = d.hw;
+      document.getElementById('bar-early-val').textContent = d.early;
+      document.getElementById('bar-early-fill').style.width = d.ew;
+      document.getElementById('bar-severe-val').textContent = d.severe;
+      document.getElementById('bar-severe-fill').style.width = d.sw;
+      document.getElementById('metric-precision').textContent = d.p;
+      document.getElementById('metric-recall').textContent = d.r;
+      document.getElementById('metric-f1').textContent = d.f1;
+    }
+  </script>
+
+
+</body></html>

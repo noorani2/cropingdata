@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropLens VAE — Universal Impact Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="26f08675edbffcae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#1F6C3A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A4F1B2',
+        'light-on-secondary-container': '#24703E',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#8BD79B',
+        'dark-on-secondary': '#003918',
+        'dark-secondary-container': '#005829',
+        'dark-on-secondary-container': '#81CC90',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Application Header (matches CropLens VAE shell) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-gutter-sm">
+              <h1 class="font-display text-headline-lg text-light-on-surface leading-none" data-design-text-token="headline-lg">CropLens VAE</h1>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Universal Impact Overview</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Agricultural Productivity, Resource Optimization &amp; Food Security Impact · Batch B14
+            </p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary app navigation" class="flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant">
+          <a href="../crop-stress-lab/CropStressAnomalyLab.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Anomaly Lab</span>
+          </a>
+          <a href="../model-effectiveness/ModelEffectiveness.html" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Effectiveness</span>
+          </a>
+          <a href="../universal-impact/UniversalImpactDashboard.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant">
+            <span data-design-text-token="label-sm">Universal Impact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">VAE-256 Model Ready</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Top 4 Impact KPI Cards -->
+      <section aria-label="Universal Impact KPIs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Yield Loss Prevented</span>
+            <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">agriculture</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">18.4%</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Average harvest preserved via early stress alerts</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Input &amp; Water Savings</span>
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">water_drop</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">27.0%</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Spot-treatment vs. blanket chemical spraying</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Deployment Cost Cut</span>
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true">savings</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">62%</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Standard RGB cameras, zero anomaly labeling cost</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Early Action Window</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">event_available</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">4–7 Days</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Advance lead time before irreversible damage</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Interactive Audience Impact Perspective -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Impact Across Every Stakeholder
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Switch perspectives to see how CropLens VAE creates measurable value for growers, researchers, and food systems.
+            </p>
+          </div>
+
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Stakeholder perspective" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant">
+              <button role="tab" id="role-tab-farmers" aria-selected="true" tabindex="0" onclick="selectStakeholder(&#39;farmers&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Farmers &amp; Growers</span>
+              </button>
+              <button role="tab" id="role-tab-researchers" aria-selected="false" tabindex="-1" onclick="selectStakeholder(&#39;researchers&#39;)" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Researchers</span>
+              </button>
+              <button role="tab" id="role-tab-policy" aria-selected="false" tabindex="-1" onclick="selectStakeholder(&#39;policy&#39;)" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Food Security &amp; Policy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Primary Value</span>
+            <h3 id="stakeholder-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Fast, Visual Field Triage</h3>
+            <p id="stakeholder-desc" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Upload a smartphone leaf photo and immediately see where stress is starting via intuitive amber-to-crimson heatmaps.
+            </p>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Measured Outcome</span>
+            <h3 id="stakeholder-metric-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">27% Less Fertilizer &amp; Spray</h3>
+            <p id="stakeholder-metric-desc" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Treat only the affected plot zone rather than applying costly inputs across an entire healthy field.
+            </p>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">Accessibility</span>
+            <h3 id="stakeholder-access-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Zero Specialized Hardware</h3>
+            <p id="stakeholder-access-desc" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Works with standard JPG/PNG field photos and runs in any browser without multispectral cameras.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Middle Row: Crop Sector Yield Protection + Sustainability Alignment -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left 7 cols: Crop Sector Impact Breakdown -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Crop Sector Impact Breakdown</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Estimated harvest yield protected across monitored test zones using early VAE anomaly alerts.
+            </p>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4Ec0vOyBuibybW3eh2EKdGtVw7V76wiWrbztInvs_pE0CmW2fS1qdCVoNLiBzgJ1LV-Sr-kFEEVipGw58bBigV6Wj2i-2KpRLmHZ5AzjUN6Mp4HI6_KctlW5vJdtWwR6UBI5qbhEBUwxwDwNnyxpv57uMb8y01hf17fjsZf7GMP97sS4oH6MqeNjK0XpX0IA7TMzA_P_MjpbYKjtrjSGxgGgdT6YtvYXkE9jF0uJL52TrA2xbAoEG2wWS25w" alt="Maize Plot B4" class="w-11 h-11 rounded object-cover shrink-0" data-stitch-original-src="187d59042e4f44d6===../../images/crop_maize_stressed.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Maize — Nitrogen Chlorosis Zone</span>
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">+1.42 t/ha saved</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary" style="width: 78%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjaRwQRvmL7JMXAHsnqn4YPwWsotBVjNphJ1NHMMkqlbIU9XxKYOIySjGfYZ-n8ZpS3u1du1zr5pOm1rtxCT7adzx3eUvNscfjJQ8h1O7JhJzVUDNFjeRcUEBM4bgMHtLcN7YzzYLRQ7CAvx3X6PwJ9pqIRgJWXTFbrmV5F1EbWmoPV5kwExVe1RnFCe-evtH-l4-PdEU7A_qG-1wq1v0b44mXiN-sSTUucskrj_s1phCIi3e0FoAIekEH" alt="Wheat North Canopy" class="w-11 h-11 rounded object-cover shrink-0" data-stitch-original-src="d620216ffb7f8db6===../../images/crop_wheat_healthy.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Wheat — North Canopy Baseline</span>
+                  <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">98.2% healthy</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary" style="width: 96%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0mu7SjQE3mKrcRfv5WLip0ske0KHUgaZpnB2bgUgIH5MwKtFMhntTX-H7_ZVnI8s2Or5vOUle7LpBYs7_Pu6-l9uFEC4ovrCSPUzitMsAVVYxUH40fdgq4rK0EnhUm4shPrhKboKiVTC2Zsi8-sW7pp47gQrxq5pg-RRzdvgVFL5ZgkuyhlTHdV81mxfK92EhzfFuFH61HVPvS-zDruv5Pk8UREl0F9GG0JEkj9DyTIkPrgsYluYAUo0A3Q" alt="Tomato Greenhouse 2" class="w-11 h-11 rounded object-cover shrink-0" data-stitch-original-src="3968c1f97c7238aa===../../images/crop_tomato_blight.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tomato — Early Leaf Blight</span>
+                  <span class="font-mono text-mono-sm text-light-error tabular-nums" data-design-text-token="mono-sm">+2.15 t/ha saved</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-error" style="width: 86%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDe0chPJ4NqEBovlR-JxUh00oDR1TG0OcXf-3fYdWZcMPgFxStw_75KemRAYugRuCBXZ1T6WWU1gjJctPOu-aUOK5in42vDmrJcNBODxQzXiv5pSch5ovQ4EbzGEO_P-UY_ne8s4dX3hLBlmE2KXLGnmtszOWZ4MuMitLMMTer6TcjnWzb0mVqpwce0tInXCM50dNP2hjhgGrpmDxvmzOWgbFjhTd7uJquJmZaWkhUXZund9rza8M0Jbija" alt="Rice Paddy Sector 7" class="w-11 h-11 rounded object-cover shrink-0" data-stitch-original-src="e724d4eb2ca91efa===../../images/crop_rice_drought.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Rice — Paddy Drought Patch</span>
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">+1.18 t/ha saved</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary" style="width: 71%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 5 cols: Sustainability & Global Goals -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sustainability &amp; SDG Alignment</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              How early unsupervised anomaly mapping supports resilient food systems.
+            </p>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">nutrition</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">SDG 2 · Zero Hunger</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Protects staple food yields (wheat, rice, maize) by catching stress before visible canopy collapse.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compost</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">SDG 12 · Responsible Inputs</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Reduces excess pesticide and fertilizer runoff through localized heatmap-guided spot interventions.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sunny</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">SDG 13 · Climate Resilience</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Flags early drought and heat stress patches from aerial imagery, enabling faster irrigation adjustments.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Row: Field Intervention & Impact Log -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Field Intervention Outcomes</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Verified corrective actions triggered by CropLens VAE anomaly heatmaps.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">4 Verified Records</span>
+        </header>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Plot &amp; Crop</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Trigger MSE</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Corrective Action</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Outcome</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Maize — Plot B4</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.0842</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Targeted nitrogen side-dress (24% area)</span></td>
+                <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-secondary"><span data-design-text-token="label-sm">Recovered in 6 days</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Tomato — Greenhouse 2</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.1194</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Spot fungicide &amp; leaf pruning</span></td>
+                <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-secondary"><span data-design-text-token="label-sm">Blight spread halted</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Rice — Paddy Sector 7</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.0675</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Irrigation valve rebalancing</span></td>
+                <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-secondary"><span data-design-text-token="label-sm">Moisture stabilized</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Wheat — North Canopy</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.0148</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">No intervention needed (Healthy baseline)</span></td>
+                <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary"><span data-design-text-token="label-sm">100% spray saved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    const STAKEHOLDERS = {
+      farmers: {
+        title: 'Fast, Visual Field Triage',
+        desc: 'Upload a smartphone leaf photo and immediately see where stress is starting via intuitive amber-to-crimson heatmaps.',
+        metricTitle: '27% Less Fertilizer & Spray',
+        metricDesc: 'Treat only the affected plot zone rather than applying costly inputs across an entire healthy field.',
+        accessTitle: 'Zero Specialized Hardware',
+        accessDesc: 'Works with standard JPG/PNG field photos and runs in any browser without multispectral cameras.'
+      },
+      researchers: {
+        title: 'Unsupervised Anomaly Discovery',
+        desc: 'Detect novel pests, nutrient deficits, and abiotic stress without collecting thousands of labeled disease samples.',
+        metricTitle: '0.946 ROC-AUC Separation',
+        metricDesc: 'Clear reconstruction-error gap between healthy baselines (0.015) and early stress (0.076+) across species.',
+        accessTitle: 'Extensible Latent Space',
+        accessDesc: 'Modular PyTorch/TensorFlow VAE pipeline ready for UAV drone imagery, IoT sensors, and weather fusion.'
+      },
+      policy: {
+        title: 'Regional Yield Protection',
+        desc: 'Aggregate plot-level stress alerts across districts to prevent localized outbreaks from becoming regional crop failures.',
+        metricTitle: '18.4% Yield Loss Prevented',
+        metricDesc: 'Early 4–7 day intervention windows protect staple harvests and stabilize smallholder farmer income.',
+        accessTitle: 'Low-Cost National Scale',
+        accessDesc: '62% lower deployment cost enables adoption across rural extension centers and agricultural universities.'
+      }
+    };
+
+    function selectStakeholder(key) {
+      const s = STAKEHOLDERS[key];
+      if (!s) return;
+      ['farmers', 'researchers', 'policy'].forEach(k => {
+        const tab = document.getElementById('role-tab-' + k);
+        const active = k === key;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+        tab.className = active
+          ? 'px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant transition-colors duration-state-change'
+          : 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+      });
+      document.getElementById('stakeholder-title').textContent = s.title;
+      document.getElementById('stakeholder-desc').textContent = s.desc;
+      document.getElementById('stakeholder-metric-title').textContent = s.metricTitle;
+      document.getElementById('stakeholder-metric-desc').textContent = s.metricDesc;
+      document.getElementById('stakeholder-access-title').textContent = s.accessTitle;
+      document.getElementById('stakeholder-access-desc').textContent = s.accessDesc;
+    }
+  </script>
+
+
+</body></html>
